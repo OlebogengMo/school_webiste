@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events & Meetings | Lilian Lehetla Special School</title>
+    <style>
+        /* ==========================================
+           GLOBAL RE-USE STYLES (Matches Homepage)
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: #f3f4f6; /* Premium light silver-grey background */
+            color: #1f2937;
+            padding-top: 100px; /* Leaves clean breathing space for your fixed navbar */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Style Block */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        /* Back to Home Navigation Button */
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            transition: color 0.2s ease;
+        }
+
+        .back-home-btn:hover {
+            color: #111827;
+        }
+
+        /* ==========================================
+           EVENTS LOGIC CARD GRID LAYOUT
+           ========================================== */
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Modernized Interactive Event Horizontal Card */
+        .event-card {
+            background: #ffffff;
+            border-radius: 16px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04), 0 2px 4px -1px rgba(0,0,0,0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        /* Subtle indicator colors for different event styles */
+        .event-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: #4b5563; /* Default gray strip */
+        }
+
+        .event-card.meeting::before { background: #3b82f6; } /* Blue for meetings */
+        .event-card.workshop::before { background: #10b981; } /* Green for workshops */
+        .event-card.holiday::before { background: #f59e0b; } /* Orange for holidays */
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Date Accent Box */
+        .event-date-box {
+            background: #1f2937;
+            color: #ffffff;
+            min-width: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .event-date-box .day {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .event-date-box .month {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            color: #d1d5db;
+        }
+
+        /* Card Content Layer */
+        .event-details {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Badge tags */
+        .event-type-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        
+        .meeting .event-type-tag { background: rgba(59, 132, 246, 0.1); color: #2563eb; }
+        .workshop .event-type-tag { background: rgba(16, 185, 129, 0.1); color: #059669; }
+        .holiday .event-type-tag { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+
+        .event-details h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .event-details p.description {
+            color: #4b5563;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Metadata footer line (Time and Location icons) */
+        .event-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Action Buttons with active shadow states */
+        .action-area {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px dashed #e5e7eb;
+            min-width: 180px;
+        }
+
+        .rsvp-btn {
+            text-decoration: none;
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .rsvp-btn:hover {
+            background: #1f2937;
+            color: #ffffff;
+            border-color: #1f2937;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .rsvp-btn:active {
+            transform: scale(0.97);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15); /* Sunk active shadow state */
+        }
+
+        /* ==========================================
+           KEYFRAME CSS ANIMATIONS & RESPONSIVE
+           ========================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet & Mobile Layout Shifts */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+
+            .event-card {
+                flex-direction: column;
+            }
+
+            .event-card::before {
+                height: 5px;
+                width: 100%;
+            }
+
+            .event-date-box {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 10px;
+                padding: 15px 25px;
+                min-width: 100%;
+                text-align: left;
+            }
+
+            .event-date-box .month {
+                margin-top: 0;
+            }
+
+            .action-area {
+                border-left: none;
+                border-top: 1px dashed #e5e7eb;
+                padding: 20px 25px;
+                justify-content: flex-start;
+            }
+
+            .rsvp-btn {
+                width: auto;
+                padding: 10px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        
+        <!-- Navigation Breadcrumb shortcut -->
+        <a href="index.html" class="back-home-btn">← Back to School Blog</a>
+
+        <!-- Page Header Segment -->
+        <header class="page-header">
+            <h1>Upcoming Events & Meetings</h1>
+            <p>Stay connected with information panels, strategic assemblies, and key school operational dates.</p>
+        </header>
+
+        <!-- Main Schedule Loop Container -->
+        <section class="events-grid">
+
+            <!-- Event 1: Staff / Parents AGM Meeting Block -->
+            <article class="event-card meeting">
+                <div class="event-date-box">
+                    <span class="day">10</span>
+                    <span class="month">Jun</span>
+                </div>
+                <div class="event-details">
+                    <span class="event-type-tag">General Meeting</span>
+                    <h3>Annual General Parents Meeting</h3>
+                    <p class="description">Join our board of directors and specialized educators to evaluate the upcoming mid-year curriculum adjustments and funding updates.</p>
+                    <div class="event-meta">
+                        <div class="meta-item">🕒 09:00 AM</div>
+                        <div class="meta-item">📍 School Main Hall</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <button class="rsvp-btn" onclick="confirmRSVP('Annual Parents Meeting')">Confirm RSVP</button>
+                </div>
+            </article>
+
+            <!-- Event 2: Special Needs Occupational Therapy Workshop -->
+            <article class="event-card workshop">
+                <div class="event-date-box">
+                    <span class="day">18</span>
+                    <span class="month">Jun</span>
+                </div>
+                <div class="event-details">
+                    <span class="event-type-tag">Interactive Workshop</span>
+                    <h3>Sensory Home Strategy Workshop</h3>
+                    <p class="description">A specialized practical training assembly mapping out adaptive household tools and tactile behavioral management structures for learners.</p>
+                    <div class="event-meta">
+                        <div class="meta-item">🕒 11:30 AM</div>
+                        <div class="meta-item">📍 Therapy Wing Room B</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <button class="rsvp-btn" onclick="confirmRSVP('Sensory Home Workshop')">Confirm RSVP</button>
+                </div>
+            </article>
+
+            <!-- Event 3: School Operational Holiday Notice -->
+            <article class="event-card holiday">
+                <div class="event-date-box">
+                    <span class="day">26</span>
+                    <span class="month">Jun</span>
+                </div>
+                <div class="event-details">
+                    <span class="event-type-tag">School Calendar</span>
+                    <h3>Mid-Year Winter Break Commencement</h3>
+                    <p class="description">Please take note that school operations will temporarily close down for the standard seasonal winter breaks. Normal classes resume mid-July.</p>
+                    <div class="event-meta">
+                        <div class="meta-item">🕒 All Day Event</div>
+                        <div class="meta-item">📍 Campus Wide</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <span style="font-size: 0.85rem; color: #9ca3af; font-weight: 600;">No RSVP Required</span>
+                </div>
+            </article>
+
+            <!-- Event 4: Donor & Partner Roundtable Meeting -->
+            <article class="event-card meeting">
+                <div class="event-date-box">
+                    <span class="day">03</span>
+                    <span class="month">Jul</span>
+                </div>
+                <div class="event-details">
+                    <span class="event-type-tag">Stakeholder Meeting</span>
+                    <h3>Donors & Vocational Planning Panel</h3>
+                    <p class="description">Strategic corporate panel gathering to layout infrastructure goals for our upcoming seasonal vocational vegetable planter expansion project.</p>
+                    <div class="event-meta">
+                        <div class="meta-item">🕒 14:00 PM</div>
+                        <div class="meta-item">📍 Administration Block</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <button class="rsvp-btn" onclick="confirmRSVP('Donors Planning Panel')">Request Invite</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Embedded Small Logic Script for Button Actions -->
+    <script>
+        function confirmRSVP(eventName) {
+            alert("Thank you! Your registration request for the '" + eventName + "' has been logged. Our administration desk will touch base shortly.");
+        }
+    </script>
+</body>
+
+</html>

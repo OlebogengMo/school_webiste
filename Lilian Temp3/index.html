@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manamolela Primary School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span>Manamolela <br> Primary School</span>
+            <img src="Images/1000433254-removebg-preview.png" alt="logo">
+        </div>
+        <nav>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="goals.html">GOALS</a></li>
+                <li><a href="#">CURRICULUM</a></li>
+                <li><a href="staff.html">TEACHERS</a></li>
+                <li><a href="#">DONORS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="videos/b51846eee557bdda982e946974d7b1b7.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Welcome to Our School Blog</h2>
+            <p>Sharing stories, achievements, and updates from our learners</p>
+            <a href="events.html" class="upcoming-events-btn">Upcoming Events</a>
+        </div>
+    </section>
+
+    <section id="blog" class="blog">
+        <h2 class="section-title">Latest Posts</h2>
+        <div class="posts">
+            <div class="post background-variant">
+                <img src="Images/school-children-images-png-11552334164ibwleqiue0.png" alt="Sports Day background"
+                    class="post-bg-img">
+                <div class="post-overlay"></div>
+                <div class="post-content">
+                    <h3>Sports Day Success</h3>
+                    <p class="excerpt">Our learners participated in an exciting sports day full of fun, sensory
+                        activities, and teamwork.</p>
+                    <div class="full-text">
+                        <p>The day kicked off with an adaptive tracking field segment designed for all physical
+                            capability levels. Families cheered alongside instructors as students achieved individual
+                            milestones across tactile running mats and water-play physical challenges.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="readMore(this)">Read More</button>
+                </div>
+            </div>
+
+            <div class="post background-variant">
+                <img src="Images/school-children-images-png-11552334214clxqigfbq8.png" alt="Sports Day background"
+                    class="post-bg-img">
+                <div class="post-overlay"></div>
+                <div class="post-content">
+                    <h3>Art Exhibition</h3>
+                    <p class="excerpt">Students showcased their brilliant creativity and tactile processing talent
+                        through custom artwork design structures.</p>
+                    <div class="full-text">
+                        <p>Our raw structural mediums included high-density clay, layered paper mache, and sensory
+                            organic fabrics. Each booth featured soundscapes designed by our intermediate learners,
+                            offering a deeply interactive multisensory experience for local patrons.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="readMore(this)">Read More</button>
+                </div>
+            </div>
+
+            <div class="post background-variant">
+                <img src="Images/school-kids-walking-png-11552341320qgl3yvqpf2.png" alt="Sports Day background"
+                    class="post-bg-img">
+                <div class="post-overlay"></div>
+                <div class="post-content">
+                    <h3>Parents Day</h3>
+                    <p class="excerpt">A beautiful morning spending time sharing strategies and celebrating milestones
+                        together with families.</p>
+                    <div class="full-text">
+                        <p>Our occupational health specialists provided insightful at-home routine guides while parent
+                            support assemblies shared milestone benchmarks. The day ended with an outdoor picnic curated
+                            wholly by vocational tier students.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="readMore(this)">Read More</button>
+                </div>
+            </div>
+
+            <div class="post background-variant">
+                <img src="images/sports-day.jpg" alt="Sports Day background" class="post-bg-img">
+                <div class="post-overlay"></div>
+                <div class="post-content">
+                    <h3>Garden Day Initiative</h3>
+                    <p class="excerpt">Developing structural vocational life skills out in the sun with our brand new
+                        seasonal vegetable planters.</p>
+                    <div class="full-text">
+                        <p>Learners took dynamic charge of soil hydration mapping, tracking seedling growth grids, and
+                            harvesting root produce. This ongoing initiative directly supports foundational spatial
+                            learning metrics and independent life development modules.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="readMore(this)">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-card">
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="submit-btn">Submit Message</button>
+                <p id="formMsg"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Manamolela Primary School</p>
+        <p class="attribution">&copy;Powered by RicMowT Group (Pty) Ltd</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
